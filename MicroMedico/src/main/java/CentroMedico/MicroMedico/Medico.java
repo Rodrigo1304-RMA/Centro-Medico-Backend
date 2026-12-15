@@ -22,6 +22,7 @@ public class Medico {
         this.idMed = idMed;
         this.nom = nom;
         this.esp = esp;
+        this.pas = pas;
     }
 
     public Long getIdMed() {

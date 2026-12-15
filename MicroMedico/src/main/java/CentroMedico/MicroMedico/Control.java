@@ -30,4 +30,9 @@ public class Control {
     public List<Medico> listar() {
         return s.listar();
     }
+    
+    @PostMapping("/validar")
+    public Medico validar(@RequestBody Entrada e) {
+        return s.validar(e);
+    }
 }

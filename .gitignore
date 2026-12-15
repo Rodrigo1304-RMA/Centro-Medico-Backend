@@ -1,4 +1,8 @@
-
+**/target/
+**/nbproject/private/
 **/nbactions.tmp
 **/data/*.lock.db
 **/data/*.trace.db
+*.log
+.DS_Store
+
