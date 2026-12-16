@@ -21,20 +21,29 @@ public class Control {
     public AtencionMedica grabar(@RequestBody AtencionMedica a){
     return s.grabar(a);
     }
+    
     @DeleteMapping("/eliminar/{idAtencion}")
     public void eliminar(@PathVariable Long idAtencion){
         s.eliminar(idAtencion);
     }
+    
     @GetMapping("/buscar/{idAtencion}")
     public AtencionMedica buscar(@PathVariable Long idAtencion){
         return s.buscar(idAtencion);
     }
+    
     @GetMapping("/listar")
     public List<AtencionMedica>listar(){
         return s.listar();
     }
+    
     @PutMapping("/actualizar/{idAtencion}")
     public AtencionMedica actualizar(@PathVariable Long idAtencion,@RequestBody AtencionMedica a){
         return s.actualizar(idAtencion, a);
+    }
+    
+    @GetMapping("/listar/{dni}")
+    public List<AtencionMedica> listarPorPaciente(@PathVariable String dni) {
+        return s.listarPorPaciente(dni);
     }
 }

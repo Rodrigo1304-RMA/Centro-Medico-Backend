@@ -25,4 +25,8 @@ public class Servicio {
     public List<Paciente> listar() {
         return r.findAll();
     }
+    
+    public Paciente actualizar(String dni, Paciente p) {
+        p.setDni(dni); return r.save(p);
+    }
 }

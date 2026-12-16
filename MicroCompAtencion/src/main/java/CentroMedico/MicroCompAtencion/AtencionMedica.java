@@ -6,21 +6,24 @@ public class AtencionMedica {
     private String fec;
     private String diagnostico;
     private String tratamiento;
+    private String dni;
 
     public AtencionMedica() {
     }
 
-    public AtencionMedica(Long idAtencion, String fec, String diagnostico, String tratamiento) {
+    public AtencionMedica(Long idAtencion, String fec, String diagnostico, String tratamiento, String dni) {
         this.idAtencion = idAtencion;
         this.fec = fec;
         this.diagnostico = diagnostico;
         this.tratamiento = tratamiento;
+        this.dni = dni;
     }
 
-    public AtencionMedica(String fec, String diagnostico, String tratamiento) {
+    public AtencionMedica(String fec, String diagnostico, String tratamiento, String dni) {
         this.fec = fec;
         this.diagnostico = diagnostico;
         this.tratamiento = tratamiento;
+        this.dni = dni;
     }
     
 
@@ -55,5 +58,12 @@ public class AtencionMedica {
     public void setTratamiento(String tratamiento) {
         this.tratamiento = tratamiento;
     }
-
+    
+    public String getDni() {
+        return dni;
+    }
+    
+    public void setDni(String dni) {
+        this.dni = dni;
+    }
 }

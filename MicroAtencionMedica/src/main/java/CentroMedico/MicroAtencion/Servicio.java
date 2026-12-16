@@ -34,4 +34,8 @@ public class Servicio {
             return r.save(x);
         }).orElse(null);
     }
+    
+    public List<AtencionMedica> listarPorPaciente(String dni) {
+        return r.findByDni(dni);
+    }
 }
