@@ -31,6 +31,17 @@ public class Servicio {
         return lista != null ? Arrays.asList(lista) : Collections.emptyList();
     }
 
+    public List<CitaMedica> listarCitas(String dni) {
+        try {
+            // Verifica que el nombre del servicio y la ruta coincidan con tu MicroCita
+            String url = "http://MicroCita/citamedica/listar/" + dni;
+            CitaMedica[] lista = rt.getForObject(url, CitaMedica[].class);
+            return lista != null ? Arrays.asList(lista) : Collections.emptyList();
+        } catch (Exception ex) {
+            return Collections.emptyList();
+        }
+    }
+
     public Salida grabarHistoria(Entrada e) {
         // 1. Validar enfermera
         Enfermera enf = validarEnfermera(e.getIdEnfermera());
@@ -60,17 +71,28 @@ public class Servicio {
             hist = rt.postForObject(urlGrabar, nueva, HistoriaMedica.class);
         }
 
-        // 4. Listar atenciones médicas del paciente
+        // 4. Listar citas y atenciones médicas del paciente
+        List<CitaMedica> citas = listarCitas(e.getDni());
         List<AtencionMedica> atenciones = listarAtencionesMedicas(e.getDni());
 
-        // 5. Armar Salida
+        // 5. Calcular total (si AtencionMedica tiene getTotal() o getCosto(), súmalo aquí)
+        double total = 0.0;
+        /*
+        for (AtencionMedica a : atenciones) {
+            total += a.getTotal();
+        }
+        */
+
+        // 6. Armar Salida con los 7 campos
         Salida sal = new Salida();
         sal.setIdHistoria(hist.getIdHistoria());
-        sal.setPaciente(pac);
-        sal.setAtencion(atenciones);
-        sal.setEnfermera(enf);
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
         sal.setFechaCreacion(hist.getFechaCreacion() != null ? sdf.format(hist.getFechaCreacion()) : sdf.format(new Date()));
+        sal.setPaciente(pac);
+        sal.setEnfermera(enf);
+        sal.setCitas(citas);
+        sal.setAtencion(atenciones);
+        sal.setTotal(total);
 
         return sal;
     }
