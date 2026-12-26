@@ -1,0 +1,53 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ApiGateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true # Habilita descubrimiento automático por nombre de servicio en Eureka
+          lower-case-service-id: true
+      routes:
+        # --- PROCESO 1: HORARIO ---
+        - id: route-micro-comp-horario
+          uri: lb://MicroCompHorario
+          predicates:
+            - Path=/compHorario/**
+
+        # --- PROCESO 2: CITA MÉDICA ---
+        - id: route-micro-comp-cita
+          uri: lb://MicroCompCitaMedica
+          predicates:
+            - Path=/compCita/**
+
+        # --- PROCESO 3: ATENCIÓN MÉDICA Y SUB-PROCESOS ---
+        - id: route-micro-comp-atencion
+          uri: lb://MicroCompAtencion
+          predicates:
+            - Path=/compAtencion/**
+
+        - id: route-micro-comp-receta
+          uri: lb://MicroCompReceta
+          predicates:
+            - Path=/compReceta/**
+
+        - id: route-micro-comp-analisis
+          uri: lb://MicroCompAnalisis
+          predicates:
+            - Path=/compAnalisis/**
+
+        # --- PROCESO 4: HISTORIA CLÍNICA ---
+        - id: route-micro-comp-historia
+          uri: lb://MicroCompHistoria
+          predicates:
+            - Path=/compHistoria/**
+
+eureka:
+  client:
+    service-url:
+      default-zone: http://localhost:8761/eureka
+    register-with-eureka: true
+    fetch-registry: true
