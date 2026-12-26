@@ -12,11 +12,11 @@ public class Servicio {
     @Autowired
     private RestTemplate rest;
 
-    private final String URL_MEDICO = "http://localhost:8082/medico";
-    private final String URL_EMPLEADO = "http://localhost:7071/empleado";
-    private final String URL_FRANJA = "http://localhost:7073/franja";
-    private final String URL_CARRITO = "http://localhost:7074/carrito";
-    private final String URL_HORARIO = "http://localhost:7072/horario";
+    private final String URL_MEDICO = "http://MicroMedico/medico";
+    private final String URL_EMPLEADO = "http://MicroEmpleado/empleado";
+    private final String URL_FRANJA = "http://MicroFranja/franja";
+    private final String URL_CARRITO = "http://MicroCarrito/carrito";
+    private final String URL_HORARIO = "http://MicroHorario/horario";
 
     private Salida sal;
     private Horario hor;

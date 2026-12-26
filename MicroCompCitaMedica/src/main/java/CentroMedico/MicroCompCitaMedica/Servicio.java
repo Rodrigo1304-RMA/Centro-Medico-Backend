@@ -13,10 +13,10 @@ public class Servicio {
     @Autowired
     private RestTemplate rest;
 
-    private final String URL_PACIENTE = "http://localhost:5051/paciente";
-    private final String URL_FRANJA = "http://localhost:7073/franja";
-    private final String URL_HORARIO = "http://localhost:7072/horario";
-    private final String URL_CITA = "http://localhost:8084/cita";
+    private final String URL_PACIENTE = "http://MicroPaciente/paciente";
+    private final String URL_FRANJA = "http://MicroFranja/franja";
+    private final String URL_HORARIO = "http://MicroHorario/horario";
+    private final String URL_CITA = "http://MicroCita/cita";
 
     private Salida sal;
 
