@@ -33,8 +33,7 @@ public class Servicio {
 
     public List<CitaMedica> listarCitas(String dni) {
         try {
-            // Verifica que el nombre del servicio y la ruta coincidan con tu MicroCita
-            String url = "http://MicroCita/citamedica/listar/" + dni;
+            String url = "http://MicroCita/cita/paciente/" + dni;
             CitaMedica[] lista = rt.getForObject(url, CitaMedica[].class);
             return lista != null ? Arrays.asList(lista) : Collections.emptyList();
         } catch (Exception ex) {
