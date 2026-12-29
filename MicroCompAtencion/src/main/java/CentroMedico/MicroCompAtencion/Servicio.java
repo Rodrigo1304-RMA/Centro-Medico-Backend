@@ -155,10 +155,10 @@ public class Servicio {
         s.setCita(cita);
 
         if (conReceta) {
-            s.setReceta(rt.getForObject("http://MicroCompReceta/verReceta", Receta.class));
+            s.setReceta(rt.getForObject("http://MicroCompReceta/compReceta/verReceta", Receta.class));
         }
         if (conAnalisis) {
-            s.setAnalisis(rt.getForObject("http://MicroCompAnalisis/verAnalisis", Analisis.class));
+            s.setAnalisis(rt.getForObject("http://MicroCompAnalisis/compAnalisis/verAnalisis", Analisis.class));
         }
         return s;
     }

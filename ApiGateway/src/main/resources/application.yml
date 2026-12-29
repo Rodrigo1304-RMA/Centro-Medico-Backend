@@ -10,6 +10,17 @@ spring:
         locator:
           enabled: true # Habilita descubrimiento automático por nombre de servicio en Eureka
           lower-case-service-id: true
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
       routes:
         # --- PROCESO 1: HORARIO ---
         - id: route-micro-comp-horario
